@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Map Filter Exercise</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+    .container {
+      width: min(1000px, 92%);
+      margin: 40px auto;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      color: #173b67;
+    }
+    .subtitle {
+      text-align: center;
+      color: #667085;
+      margin-bottom: 25px;
+    }
+    .search-area {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    #searchBox {
+      width: min(500px, 100%);
+      padding: 13px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      background: white;
+    }
+    #searchBox:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    #studentContainer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .student-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      border-top: 4px solid #2563eb;
+    }
+    .student-card h2 {
+      margin: 0 0 15px;
+      color: #173b67;
+      font-size: 21px;
+    }
+    .student-card p {
+      margin: 9px 0;
+      line-height: 1.4;
+    }
+    .label {
+      font-weight: bold;
+      color: #475467;
+    }
+    .no-result {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+      color: #667085;
+    }
+    @media (max-width: 760px) {
+      #studentContainer { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      #studentContainer { grid-template-columns: 1fr; }
+      .container { margin-top: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>US Map Filter Exercise</h1>
+    <p class="subtitle">Search students by name using JavaScript filter() and map()</p>
+
+    <div class="search-area">
+      <input
+        type="text"
+        id="searchBox"
+        placeholder="Search student by name..."
+        autocomplete="off"
+      >
+    </div>
+
+    <section id="studentContainer"></section>
+  </main>
+
+  <script>
+    // Array of student objects
+    const students = [
+      {
+        name: "Aarav Sharma",
+        marks: 88,
+        class: "10th",
+        address: "New York, NY"
+      },
+      {
+        name: "Priya Patel",
+        marks: 92,
+        class: "10th",
+        address: "Los Angeles, CA"
+      },
+      {
+        name: "Rahul Verma",
+        marks: 79,
+        class: "9th",
+        address: "Chicago, IL"
+      },
+      {
+        name: "Ananya Singh",
+        marks: 95,
+        class: "10th",
+        address: "Houston, TX"
+      },
+      {
+        name: "Rohan Gupta",
+        marks: 84,
+        class: "9th",
+        address: "Phoenix, AZ"
+      },
+      {
+        name: "Sneha Jain",
+        marks: 90,
+        class: "10th",
+        address: "Seattle, WA"
+      }
+    ];
+
+    const searchBox = document.getElementById("searchBox");
+    const studentContainer = document.getElementById("studentContainer");
+
+    // Render students dynamically using map()
+    function renderStudents(studentList) {
+      if (studentList.length === 0) {
+        studentContainer.innerHTML =
+          '<div class="no-result">No student found.</div>';
+        return;
+      }
+
+      studentContainer.innerHTML = studentList.map(student => `
+        <article class="student-card">
+          <h2>${student.name}</h2>
+          <p><span class="label">Marks:</span> ${student.marks}</p>
+          <p><span class="label">Class:</span> ${student.class}</p>
+          <p><span class="label">Address:</span> ${student.address}</p>
+        </article>
+      `).join("");
+    }
+
+    // Filter students in real time using filter()
+    function searchStudents() {
+      const searchText = searchBox.value.toLowerCase().trim();
+
+      const filteredStudents = students.filter(student =>
+        student.name.toLowerCase().includes(searchText)
+      );
+
+      renderStudents(filteredStudents);
+    }
+
+    // Update results whenever the user types
+    searchBox.addEventListener("input", searchStudents);
+
+    // Display all students when the page loads
+    renderStudents(students);
+  </script>
+</body>
+</html>
