@@ -22,9 +22,9 @@ Each project folder has its own README with run instructions.
 
 | Notebook | Topic |
 |---|---|
-| [phishing-email-detector.ipynb](notebooks/phishing-email-detector.ipynb) | Phishing email classification with NLP and scikit-learn |
-| [fake-news-detection-bert.ipynb](notebooks/fake-news-detection-bert.ipynb) | Fake news detection with a BERT model |
 | [image-detection-opencv.ipynb](notebooks/image-detection-opencv.ipynb) | Image detection using OpenCV |
+
+Related ML projects live in their own repositories: [Email Phishing Detection](https://github.com/vj6448403-arch/Email-Phishing-using-NLP) and [Fake News Detection](https://github.com/vj6448403-arch/fake-email-detection).
 
 Notebooks are designed for Google Colab.
 
